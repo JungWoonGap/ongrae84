@@ -1,0 +1,23 @@
+import streamlit as st
+from openai import OpenAI
+
+# 1. 사이드바에 제목과 설명 추가
+st.sidebar.title("🤖 설정")
+api_key = st.sidebar.text_input("OpenAI API Key를 입력하세요", type="password")
+
+# 2. 메인 화면 제목
+st.title("나의 첫 AI 대시보드")
+user_input = st.text_input("질문을 입력하세요:", placeholder="오늘 날씨 어때?")
+
+# 3. 버튼 클릭 시 작동
+if st.button("AI 답변 듣기"):
+    if not api_key:
+        st.error("API Key를 먼저 입력해주세요!")
+    else:
+        client = OpenAI(api_key=api_key)
+        response = client.chat.completions.create(
+            model="gpt-4o-mini",
+            messages=[{"role": "user", "content": user_input}]
+        )
+        st.success("답변 완료!")
+        st.write(response.choices[0].message.content)
